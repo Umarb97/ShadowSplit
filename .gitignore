@@ -1,0 +1,16 @@
+# Build artifacts
+/target/
+/codegenCache.json
+
+# VSCode settings
+.vscode/
+
+# Node modules (if frontend added)
+node_modules/
+
+# Environment files
+.env
+
+# OS junk
+.DS_Store
+Thumbs.db
