@@ -94,10 +94,34 @@ pub contract ShadowSplit {
         }
     }
 
-    
+         
     // Keep as a stub to compile cleanly; your dapp should fetch notes and sum in the wallet.
     #[utility]
     unconstrained fn balance_sum(_owner: AztecAddress) -> u64 {
         0
     }
 }
+
+mod lib;
+
+#[test]
+fn test_split_returns_input() {
+    let result = lib::split([10, 20]);
+    assert(result[0] == 10);
+    assert(result[1] == 20);
+}
+
+#[test]
+fn test_validate_split_passes() {
+    let shares = [10, 20, 0, 0, 0, 0, 0, 0];
+    let result = lib::validate_split(30, shares);
+    assert(result);
+}
+
+#[test]
+fn test_validate_split_fails() {
+    let shares = [15, 20, 0, 0, 0, 0, 0, 0];
+    let result = lib::validate_split(30, shares);
+    assert(!result);
+}
+
