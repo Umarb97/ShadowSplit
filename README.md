@@ -23,9 +23,7 @@ ShadowSplit/
 ├── src/
 │   ├── main.nr
 │   ├── lib.nr
-│   └── artifacts/
-├── tests/
-│   └── test.nr
+│   └── artifacts/ShadowSplit.ts  auto ganrated file
 ├── Nargo.toml
 
 
